@@ -1,11 +1,13 @@
 import { NavLink, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, Users, CalendarDays, Trophy, LogOut, Music } from 'lucide-react';
+import { LayoutDashboard, Users, CalendarDays, Trophy, LogOut, Music, HeartHandshake, Church } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 
 const ITENS_NAV = [
   { to: '/', label: 'Painel', Icon: LayoutDashboard },
   { to: '/servos', label: 'Servos', Icon: Users },
   { to: '/eventos', label: 'Eventos', Icon: CalendarDays },
+  { to: '/oracao', label: 'Oração', Icon: HeartHandshake },
+  { to: '/missas', label: 'Missas', Icon: Church },
   { to: '/ranking', label: 'Ranking', Icon: Trophy },
 ];
 

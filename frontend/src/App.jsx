@@ -6,6 +6,8 @@ import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import Servos from './pages/Servos';
 import Eventos from './pages/Eventos';
+import GruposOracao from './pages/GruposOracao';
+import MissasDominicais from './pages/MissasDominicais';
 import Ranking from './pages/Ranking';
 
 function RotaProtegida({ children }) {
@@ -49,6 +51,22 @@ export default function App() {
             element={
               <RotaProtegida>
                 <Eventos />
+              </RotaProtegida>
+            }
+          />
+          <Route
+            path="/oracao"
+            element={
+              <RotaProtegida>
+                <GruposOracao />
+              </RotaProtegida>
+            }
+          />
+          <Route
+            path="/missas"
+            element={
+              <RotaProtegida>
+                <MissasDominicais />
               </RotaProtegida>
             }
           />

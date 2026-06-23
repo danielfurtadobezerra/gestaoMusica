@@ -2,10 +2,12 @@ package com.ministerio.config;
 
 import com.ministerio.entity.Escala;
 import com.ministerio.entity.Evento;
+import com.ministerio.entity.GrupoFixo;
 import com.ministerio.entity.Servo;
 import com.ministerio.entity.Usuario;
 import com.ministerio.repository.EscalaRepository;
 import com.ministerio.repository.EventoRepository;
+import com.ministerio.repository.GrupoFixoRepository;
 import com.ministerio.repository.ServoRepository;
 import com.ministerio.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
@@ -28,6 +30,7 @@ public class DataSeeder implements ApplicationRunner {
     private final ServoRepository servoRepository;
     private final EventoRepository eventoRepository;
     private final EscalaRepository escalaRepository;
+    private final GrupoFixoRepository grupoFixoRepository;
     private final PasswordEncoder passwordEncoder;
 
     @Override
@@ -37,6 +40,7 @@ public class DataSeeder implements ApplicationRunner {
         Map<String, Servo> servos = seedServos();
         Map<String, Evento> eventos = seedEventos();
         seedEscalas(servos, eventos);
+        seedFormacoesMissasDominicais();
     }
 
     private void seedUsuarioAdmin() {
@@ -167,6 +171,26 @@ public class DataSeeder implements ApplicationRunner {
                     .servo(daniel)
                     .build();
             escalaRepository.save(escala);
+        }
+    }
+
+    private void seedFormacoesMissasDominicais() {
+        if (!grupoFixoRepository.findByTipo("MISSA").isEmpty()) {
+            return;
+        }
+
+        List<String> horarios = List.of("08:00", "11:00", "18:30");
+
+        for (String horario : horarios) {
+            for (int formacao = 1; formacao <= 2; formacao++) {
+                GrupoFixo grupo = GrupoFixo.builder()
+                        .nome("Formação " + formacao)
+                        .tipo("MISSA")
+                        .diaSemana("Domingo")
+                        .horario(horario)
+                        .build();
+                grupoFixoRepository.save(grupo);
+            }
         }
     }
 }
